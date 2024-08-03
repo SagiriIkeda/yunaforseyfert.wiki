@@ -1,5 +1,6 @@
 > *An **args parser for text commands**, which adds various syntax for more convenient use.*  
-
+> 
+> <img src="https://i.imgur.com/cRrLoG2.gif" width="100%" />
 
 ## Installation
 
@@ -419,6 +420,3 @@ where --async can be used either at the beginning or at the end.
 
 > Note, async is not taking the codeblock because they are separated by a line break.
 
-
-## "Demostration" thanks to @justo
-<img src="https://i.imgur.com/cRrLoG2.gif" width="100%" />

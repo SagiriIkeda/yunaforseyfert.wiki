@@ -17,18 +17,21 @@ pnpm add yunaforseyfert
 
 ## YunaParser
 > *An **args parser for text commands**, which adds various syntax for more convenient use.*  
-> [📖 See Parser docs](./Parser)
+>
+> <img src="https://i.imgur.com/cRrLoG2.gif" width="100%" />
+>
+> [📖 See Parser docs](https://github.com/SagiriIkeda/yunaforseyfert/wiki/Parser)
 
 ## YunaCommandsResolver  
 > *A resolver, which provides some extra functions.*  
->[📖 See Resolver docs](./CommandsResolver)
+>[📖 See Resolver docs](https://github.com/SagiriIkeda/yunaforseyfert/wiki/CommandsResolver)
 
 ## MessageWatcher
 > *A simple solution to be able to manage when a message is edited and update the command options.*  
 > 
 > <img src="https://i.imgur.com/Yp6tSkM.gif" width="100%"  style="border-radius: 10px;"/>
 >
-> [📖 See Watcher docs](./MessageWatcher)
+> [📖 See Watcher docs](https://github.com/SagiriIkeda/yunaforseyfert/wiki/MessageWatcher)
 
 
 And more **features** coming soon! ***(not so soon)*** 🐧
