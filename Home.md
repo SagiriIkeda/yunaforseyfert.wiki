@@ -86,9 +86,3 @@ Also the `enabled` configuration of the `Yuna.parser` has been renamed to `synta
 
 </details>
 <br/>
-
-
-```
-    Thanks for read and using yunaforseyfert!
-    By SagiriIkeda with 🐧❤️
-```
