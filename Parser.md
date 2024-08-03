@@ -267,24 +267,19 @@ Yuna.parser({
     useNamedWithSingleValue: false;
 })
 ```
-
-**breakSearchOnConsumeAllOptions example**
-
+### breakSearchOnConsumeAllOptions example
 
 <img src="https://i.imgur.com/duer8NK.png" width="100%" />
 
-**useUniqueNamedSyntaxAtSameTime example**
-
+### useUniqueNamedSyntaxAtSameTime example
 
 <img src="https://i.imgur.com/myHrl9L.png" width="100%" />
 
-**disableLongTextTagsInLastOption example**
-
+### disableLongTextTagsInLastOption example
 
 <img src="https://i.imgur.com/2BNIBIx.png" width="100%" />
 
-
-**useRepliedUserAsAnOption**
+### useRepliedUserAsAnOption
 
 > Suppose we have a command with two options, `user` and `message`. As long as we have the `useRepliedUserAsAnOption` option set, the `user` option will be taken as the user to whom the message is replying, and the other options (if any) will be used normally in the message. In case you are not replying to any message `user` will have to be specified in the message, as it is normally. Example:
 
@@ -333,8 +328,7 @@ import { DeclareParserConfig, ParserRecommendedConfig } from "yunaforseyfert";
 ```
 This will enable **disableLongTextTagsInLastOption** with **excludeCodeBlocks** and **breakSearchOnConsumeAll**. Things that I consider necessary in an eval.
 
-
-## CodeBlocks
+### CodeBlocks
 
 Of course you can use them!
 
@@ -352,7 +346,7 @@ this will return
 }
 ```
 
-On the other hand, if we use the **useCodeBlockLangAsAnOption** option, the codeblock language will **always** be one option and the code another, i.e. now the codeblock will occupy 2 options, for example, with the same codeblock as before, you would get:
+On the other hand, if we use the **useCodeBlockLangAsAnOption** option, the codeblock language will **always** be one option and the code another, i.e. now the codeblock will occupy 2 options, for example, with the same codeblock, you would get:
 
 ```json
 {
@@ -370,6 +364,60 @@ Although when the language is not specified the "first" option will be left empt
 }
 ```	
 
+### flag options
+
+These are options that can only be used with the named syntax, and are **ignored** from the normal option count. This means that the previous option may be the last one and may take the remaining content. 
+
+They are created by adding the `flag` property as `true` in the option.
+
+For example, suppose we have two options: 
+
+```js
+{
+    first: createStringOption({
+        description: "first option",
+        required: true,
+    }),
+    second: createStringOption({
+        description: "second option",
+        flag: true,
+    }),
+}
+```
+
+When use:
+
+<img src="https://i.imgur.com/uR4pnXi.png" width="100%" />
+
+Without the flags, first option would always be limited to taking only the first word.
+
+### useNamedWithSingleValue
+
+This will cause the **named options** to only accept **one value** from the one that follows them,
+By this I mean that the next word, longTextTag or next codeBlock,
+will only be taken, and the rest will follow the normal count of the unnamed (normal) options.
+
+This is most useful with flags options and at startup, because when all normal options have been taken, this property has no effect.
+
+for example:
+```sh
+--second "second val" content value
+```
+will return
+```json
+{
+    "first": "content value",
+    "second": "second val"
+}
+```
+
+Another example of the easiest is when you want to achieve the following:
+
+<img src="https://i.imgur.com/G4d1VRN.png" width="100%" />
+
+where --async can be used either at the beginning or at the end.
+
+> Note, async is not taking the codeblock because they are separated by a line break.
 
 
 ## "Demostration" thanks to @justo
