@@ -1,6 +1,3 @@
-<img src="https://i.imgur.com/brbipcY.png" alt="yunaforseyfert"  style="max-width: 80%; padding-bottom: 30px"/>
-
-<strong style="font-size: 1.5em;">MessageWatcher</strong>
 > *A simple solution to be able to manage when a message is edited and update the command options.*  
 > 
 > <img src="https://i.imgur.com/Yp6tSkM.gif" width="100%"  style="border-radius: 10px;"/>

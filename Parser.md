@@ -1,7 +1,3 @@
-<img src="https://i.imgur.com/brbipcY.png" alt="yunaforseyfert"  style="max-width: 80%; padding-bottom: 30px"/>
-
-<strong style="font-size: 1.5em;">YunaParser</strong>
-
 > *An **args parser for text commands**, which adds various syntax for more convenient use.*  
 
 
@@ -157,7 +153,7 @@ also this works with
 
 `"` `'` `\``
 
-`:` `-` `--` *(in named options)*
+`=` `:` `-` `--` *(in named options)*
 
 `/` *(in urls, like https://)*
 
@@ -168,7 +164,7 @@ The configurations allow changing the behavior of the parser; this is done when 
 Yuna.parser({
     /**
      * this only show console.log with the options parsed.
-     * @default false */
+     * @default {false} */
     logResult: false,
     /** syntaxes enabled */
     syntax: {
@@ -211,9 +207,13 @@ Yuna.parser({
     useUniqueNamedSyntaxAtSameTime: false,
     /**
     * This disables the use of longTextTags in the last option
+    * receive an boolean or an object with the following properties
     * @default {false}
     */
-    disableLongTextTagsInLastOption: false,
+    disableLongTextTagsInLastOption: {
+      /** @default {false} */
+      excludeCodeBlocks: false;
+    }, 
 
 
     /** Use Yuna's choice resolver instead of the default one, put null if you don't want it,
@@ -241,6 +241,30 @@ Yuna.parser({
          */
         requirePing: false;
     };
+
+    /**
+     *  Allow the use of code block's language as an option
+     *
+     *  This will always use two options for every code block
+     *  The first option is the language (Although it is not specified)
+     *  The second option is the code
+     *  For this reason, it's not recommended to set this globally
+     *  Use it only where needed
+     *
+     * @default {false}
+     */
+    useCodeBlockLangAsAnOption: false;
+    /**
+     * This will cause options with the named syntax to only accept one value instead of all the remaining content.
+     * which can be useful with flags at the start.
+     * For example:
+     * ```sh
+     * --named its value
+     * ```
+     * named option only take "its", and "value" will be taken whichever option is next in the count.
+     * @default {false}
+     */
+    useNamedWithSingleValue: false;
 })
 ```
 
@@ -297,6 +321,7 @@ const options = {
 export default class TestCommand extends Command {}
 ```
 
+
 Also, we provide some recommended configurations `(only one at the moment :] )` for commands such as an Eval.
 
 This can be used as
@@ -306,7 +331,45 @@ import { DeclareParserConfig, ParserRecommendedConfig } from "yunaforseyfert";
 
 @DeclareParserConfig(ParserRecommendedConfig.Eval)
 ```
-This will enable **disableLongTextTagsInLastOption** and **breakSearchOnConsumeAll**. Things that I consider necessary in an eval.
+This will enable **disableLongTextTagsInLastOption** with **excludeCodeBlocks** and **breakSearchOnConsumeAll**. Things that I consider necessary in an eval.
+
+
+## CodeBlocks
+
+Of course you can use them!
+
+> *Although for a while we saw them unnecessary with the configuration `ParserRecommendedConfig.Eval` :)*
+
+By default, only the content of the codeblock will be taken, ignoring the language, for example:
+
+<img src="https://i.imgur.com/cscJih1.png" width="100%" />
+
+this will return
+
+```json
+{
+    "first": "console.log('true')",
+}
+```
+
+On the other hand, if we use the **useCodeBlockLangAsAnOption** option, the codeblock language will **always** be one option and the code another, i.e. now the codeblock will occupy 2 options, for example, with the same codeblock as before, you would get:
+
+```json
+{
+    "first": "js",
+    "second": "console.log('true')",
+}
+```
+Although when the language is not specified the "first" option will be left empty, to maintain consistency
+
+<img src="https://i.imgur.com/tGsJAaS.png" width="100%" />
+
+```json
+{
+    "second": "console.log('true')",
+}
+```	
+
 
 
 ## "Demostration" thanks to @justo

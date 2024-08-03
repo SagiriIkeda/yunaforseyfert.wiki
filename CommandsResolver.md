@@ -1,7 +1,3 @@
-<img src="https://i.imgur.com/brbipcY.png" alt="yunaforseyfert"  style="max-width: 80%; padding-bottom: 30px"/>
-
-<strong style="font-size: 1.5em;">CommandsResolver</strong>
-
 > *A resolver, which provides some extra functions.*  
 
 ## Installation
