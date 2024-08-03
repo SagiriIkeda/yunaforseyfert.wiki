@@ -1,3 +1,3 @@
+Thanks for read and using yunaforseyfert!
 
-    Thanks for read and using yunaforseyfert!
-    By SagiriIkeda with 🐧❤️
+By SagiriIkeda with 🐧❤️
