@@ -1,9 +1,10 @@
 <img src="https://i.imgur.com/brbipcY.png" alt="yunaforseyfert"  style="max-width: 80%; padding-bottom: 30px"/>
 
-## YunaCommandsResolver  
+<strong style="font-size: 1.5em;">CommandsResolver</strong>
+
 > *A resolver, which provides some extra functions.*  
 
-### Installation
+## Installation
 
 Set `Yuna.resolve` as the default `resolveCommandFromContent` of seyfert, as follows:
 
@@ -36,13 +37,13 @@ yourBotClient.setServices({
 
 After this, you are ready to enjoy the following advantages!
 
-### Case Insensitive
+## Case Insensitive
 
 > Ise your commands regardless of case, it will sound stupid in some cases
 > 
 > But I have seen users try to use them with capital letters. 🐧
 
-### Shortcuts 
+## Shortcuts 
 
 Accesses a subcommand or group, without the need to place the parent command. For example, you would normally access it as `music play`, now you can access it directly as `play`.
 
@@ -79,7 +80,7 @@ export default class ParentCommand extends Command {}
 
 And now the subCommand shown above can also be accessed as `penguin example` without the parent.
 
-### FallbackSubCommand
+## FallbackSubCommand
 
 Used to access a default subcommand, in case one is not found.
 
@@ -136,7 +137,7 @@ import PrimaryGroupSubCommand from "./penguin/primary.js"
 export default class ParentCommand extends Command {}
 ```
 
-### Note
+## Note
 
 > For the correct functioning of the resolver the commands must be prepared, this is done by default after they are all loaded or reloaded. But if you reload a specific Command/SubCommand it is recommended that you reprepare the commands manually, this can be done by:
 

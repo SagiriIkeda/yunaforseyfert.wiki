@@ -1,10 +1,11 @@
 <img src="https://i.imgur.com/brbipcY.png" alt="yunaforseyfert"  style="max-width: 80%; padding-bottom: 30px"/>
 
-## YunaParser
+<strong style="font-size: 1.5em;">YunaParser</strong>
+
 > *An **args parser for text commands**, which adds various syntax for more convenient use.*  
 
 
-### Installation
+## Installation
 
 After you install `yunaforseyfert` you need to import `Yuna` like this:
 
@@ -31,7 +32,7 @@ client.setServices({
 
 And now, the magic will begin!
 
-### How this works, and what do?
+## How this works, and what do?
 
 Let's say you have the following command
 
@@ -111,7 +112,7 @@ Another case is that the option is the last or only one, in this case it will no
 
 <img src="https://i.imgur.com/MayfQbj.png" width="100%" />
 
-#### Named Syntax
+### Named Syntax
 
 **What if I want to use the options in the order I want or need?**
 
@@ -138,7 +139,7 @@ Also, if an option is of type `Boolean` , when used with only the `-option` or `
 }
 ```
 
-#### Escaping characters
+### Escaping characters
 
 You can escape any special character or syntax, if you need to, using `\`
 
@@ -160,7 +161,7 @@ also this works with
 
 `/` *(in urls, like https://)*
 
-### Config
+## Config
 The configurations allow changing the behavior of the parser; this is done when using `Yuna.parser` The allowed ones are as follows:
 
 ```ts
@@ -308,5 +309,5 @@ import { DeclareParserConfig, ParserRecommendedConfig } from "yunaforseyfert";
 This will enable **disableLongTextTagsInLastOption** and **breakSearchOnConsumeAll**. Things that I consider necessary in an eval.
 
 
-### "Demostration" thanks to @justo
+## "Demostration" thanks to @justo
 <img src="https://i.imgur.com/cRrLoG2.gif" width="100%" />

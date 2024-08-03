@@ -1,13 +1,15 @@
 <img src="https://i.imgur.com/brbipcY.png" alt="yunaforseyfert"  style="max-width: 80%; padding-bottom: 30px"/>
 
-## MessageWatcher
+<strong style="font-size: 1.5em;">MessageWatcher</strong>
 > *A simple solution to be able to manage when a message is edited and update the command options.*  
+> 
+> <img src="https://i.imgur.com/Yp6tSkM.gif" width="100%"  style="border-radius: 10px;"/>
 
-### Implementation and Usage
+## Implementation and Usage
 
 You have some ways to use it, use whichever you prefer. They are practically the same.
 
-#### Using the `@Watch` decorator:
+### Using the `@Watch` decorator:
 
 ```ts
 import { Watch } from "yunaforseyfert";
@@ -24,7 +26,7 @@ export default class TestCommand extends Command {
 ```
 And now it will be updated every time the message is edited!
 
-##### `@Watch` options 
+#### `@Watch` options 
 
 ```ts
 @Watch({
@@ -57,7 +59,7 @@ And now it will be updated every time the message is edited!
 ```
 
 
-#### Using the `createWatcher` function:
+### Using the `createWatcher` function:
 
 ```ts
 import { createWatcher } from "yunaforseyfert";
@@ -115,7 +117,7 @@ createWatcher<typeof options>({
 })
 ```
 
-#### `Yuna.watchers` utils
+### `Yuna.watchers` utils
 
 - **`Yuna.watchers.createController`**
 
