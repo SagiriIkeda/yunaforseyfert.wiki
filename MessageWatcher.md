@@ -55,7 +55,7 @@ And now it will be updated every time the message is edited!
   /** will be emitted when the reply message (specified) or the one we want, is deleted.  
    * @param messageId use the format `${channelId}.${messageId}`
   */
-  onMessageResponseDelete(messageId) {
+  onResponseDelete(messageId) {
 
   }
 
@@ -239,7 +239,7 @@ export default class TestCommand extends Command {
 }
 ```
 
-### watchMessageResponseDelete
+### watchResponseDelete
 
 This method will cause the watcher to listen when a message is deleted (usually the reply message).
 
@@ -249,10 +249,10 @@ manually you can use it as follows:
 
 ```ts
 // watcher instance
-watcher.watchMessageResponseDelete(message)
+watcher.watchResponseDelete(message)
 ```
 
-then the `onMessageResponseDelete` event will be emitted.
+then the `onResponseDelete` event will be emitted.
 
 🐧
 
