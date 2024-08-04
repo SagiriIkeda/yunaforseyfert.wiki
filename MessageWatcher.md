@@ -53,10 +53,10 @@ And now it will be updated every time the message is edited!
     this.ctx.editOrReply({ content: `watcher stopped by reason: ${reason}` }) 
   },
   /** will be emitted when the reply message (specified) or the one we want, is deleted.  
-   * @param messageId use the format `${channelId}.${messageId}`
+   * @param {{id: string, channelId: string}} message
   */
-  onResponseDelete(messageId) {
-
+  onResponseDelete(message) {
+    console.log({ message }) // the message that was deleted
   }
 
 })
@@ -121,7 +121,7 @@ createWatcher<typeof options>({
 })
 ```
 
-### `Yuna.watchers` utils
+## `Yuna.watchers` utils
 
 - **`Yuna.watchers.createController`**
 
@@ -210,8 +210,8 @@ export default class SayCommand extends Command {
     onStop(reason) {
       const text = this.context?.text;
       if(!text) return;
-      // keep the text and add the reason for the termination of the watcher
-      ctx.editOrReply({ content: `${text}\n Watcher ended by ${reason}` });
+      // keep the text and add the reason for the stop of the watcher
+      this.ctx.editOrReply({ content: `${text}\n Watcher ended by ${reason}` });
     }
   })
   async run(ctx: CommandContext<typeof options>) {
@@ -239,7 +239,7 @@ export default class TestCommand extends Command {
 }
 ```
 
-### watchResponseDelete
+## watchResponseDelete
 
 This method will cause the watcher to listen when a message is deleted (usually the reply message).
 

@@ -35,7 +35,7 @@ After this, you are ready to enjoy the following advantages!
 
 ## Case Insensitive
 
-> Ise your commands regardless of case, it will sound stupid in some cases
+> Use your commands regardless of case, it will sound stupid in some cases
 > 
 > But I have seen users try to use them with capital letters. 🐧
 

@@ -365,7 +365,7 @@ Although when the language is not specified the "first" option will be left empt
 }
 ```	
 
-### flag options
+### "Flag" options
 
 These are options that can only be used with the named syntax, and are **ignored** from the normal option count. This means that the previous option may be the last one and may take the remaining content. 
 
