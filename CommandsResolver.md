@@ -142,3 +142,5 @@ import { Yuna } from "yunaforseyfert"
 
 Yuna.commands.prepare(client /* your bot's client */)
 ```
+
+🐧

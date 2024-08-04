@@ -52,6 +52,13 @@ And now it will be updated every time the message is edited!
   onStop(reason) { 
     this.ctx.editOrReply({ content: `watcher stopped by reason: ${reason}` }) 
   },
+  /** will be emitted when the reply message (specified) or the one we want, is deleted.  
+   * @param messageId use the format `${channelId}.${messageId}`
+  */
+  onMessageResponseDelete(messageId) {
+
+  }
+
 })
 ```
 
@@ -185,4 +192,67 @@ Using the `@Watch` decorator you would do it with the beforeCreate event, and wi
 ```
 
 > Also, `Watch` is an alias for `Yuna.watchers` :)
+
+## @Watch only utils 
+
+### Watch.context
+
+The context is a small place to **store information** that you will **reuse** in some other place or event in the watcher. It 
+
+It is created by returning `Watch.context` with whatever we want, in the run method of the command. It
+
+For example:
+```ts
+@Options(options)
+export default class SayCommand extends Command {
+  @Watch({ 
+    /* ... */,
+    onStop(reason) {
+      const text = this.context?.text;
+      if(!text) return;
+      // keep the text and add the reason for the termination of the watcher
+      ctx.editOrReply({ content: `${text}\n Watcher ended by ${reason}` });
+    }
+  })
+  async run(ctx: CommandContext<typeof options>) {
+    const { text } = ctx.options;
+
+    await ctx.editOrReply({ content: text });
+
+    return Watch.context({ text })  // save the option text, for later use in onStop
+  }
+}
+```
+
+### Watch.stop
+
+If returned, the active watcher will stop.
+
+```ts
+export default class TestCommand extends Command {
+  @Watch({ /* ... */ })
+  async run(ctx: CommandContext) {
+    /* ... */
+    return Watch.stop("ended");
+    /* ... */
+  }
+}
+```
+
+### watchMessageResponseDelete
+
+This method will cause the watcher to listen when a message is deleted (usually the reply message).
+
+With `@Watch` It will automatically be listening to the `ctx` response message. 
+
+manually you can use it as follows:
+
+```ts
+// watcher instance
+watcher.watchMessageResponseDelete(message)
+```
+
+then the `onMessageResponseDelete` event will be emitted.
+
+🐧
 

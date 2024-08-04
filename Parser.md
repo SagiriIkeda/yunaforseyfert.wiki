@@ -414,9 +414,10 @@ will return
 
 Another example of the easiest is when you want to achieve the following:
 
-<img src="https://i.imgur.com/G4d1VRN.png" width="100%" />
+<img src="https://i.imgur.com/7ldqBLz.png" width="100%" />
 
 where --async can be used either at the beginning or at the end.
 
 > Note, async is not taking the codeblock because they are separated by a line break.
 
+🐧
