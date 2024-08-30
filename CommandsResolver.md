@@ -2,7 +2,7 @@
 
 ## Installation
 
-Set `Yuna.resolve` as the default `resolveCommandFromContent` of seyfert, as follows:
+Set `Yuna.resolver` as the default `resolveCommandFromContent` of seyfert, as follows:
 
 ```js
 
@@ -97,7 +97,7 @@ since that subcommand does not exist, `sub1` (or another specified one, but by d
 
 It is also useful to use a subcommand without placing its name.
 
-To enable this feature globally, when using `Yuna.resolve`, add the `useFallbackSubCommand` property as `true`. Example:
+To enable this feature globally, when using `Yuna.resolver`, add the `useFallbackSubCommand` property as `true`. Example:
 
 ```ts
 Yuna.resolver({
@@ -114,7 +114,7 @@ import { DeclareFallbackSubCommand } from "yunaforseyfert";
 import PrimarySubCommand from "./primary.js"
 
 @Options([PrimarySubCommand, /* ...*/])
-@DeclareFallbackSubCommand(PrimarySubCommand) // You must pass the class of the subCommand that will be taken by default, or null to disable this feature.
+@DeclareFallbackSubCommand(PrimarySubCommand) // You must pass the class of the subCommand, or its name that will be taken by default, or null to disable this feature in this command.
 export default class ParentCommand extends Command {}
 ```
 
