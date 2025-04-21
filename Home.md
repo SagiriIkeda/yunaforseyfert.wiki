@@ -23,7 +23,7 @@ pnpm add yunaforseyfert
 > [📖 See Parser docs](https://github.com/SagiriIkeda/yunaforseyfert/wiki/Parser)
 
 ## YunaCommandsResolver  
-> *A resolver, which provides some extra functions.*  
+> *A text command resolver, which provides some extra functions.*  
 >[📖 See Resolver docs](https://github.com/SagiriIkeda/yunaforseyfert/wiki/CommandsResolver)
 
 ## MessageWatcher
@@ -41,7 +41,7 @@ And more **features** coming soon! ***(not so soon)*** 🐧
 <details>
 
   <summary>
-  <h2 style="display: inline">Migrate from &lt;v0.10 to v1.0 (and Seyfert v1 to v2)</h2>
+  <h2 style="display: inline">Migrate from &lt;v0.10 to v1.0 (and Seyfert v1 to v2 or higher)</h2>
   </summary>
 
 The way to set the `argsParser` has changed in `seyfert v2`, it has also changed its name

@@ -1,4 +1,4 @@
-> *A resolver, which provides some extra functions.*  
+> *A text command resolver, which provides some extra functions.*  
 
 ## Installation
 
