@@ -130,6 +130,17 @@ By default all watchers are stored in a `Map`, but if you wanted to you could us
 ```ts
 import { LimitedCollection } from "seyfert";
 
+// in your Yuna.plugin
+
+Yuna.plugin({
+  // ...
+  watcher: {
+    cache: new LimitedCollection( /** your settings */)
+  }
+});
+
+// or if you are doing manual installation
+
 Yuna.watchers.createController({
   client, // your bot's client
   cache: new LimitedCollection( /** your settings */)

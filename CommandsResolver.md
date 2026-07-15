@@ -2,33 +2,29 @@
 
 ## Installation
 
-Set `Yuna.resolver` as the default `resolveCommandFromContent` of seyfert, as follows:
+To install it you can use Yuna.plugin in the following way:
 
 ```js
 
-import { HandleCommand } from "seyfert/lib/commands/handle";
+import { Client, definePlugins } from "seyfert";
 import { Yuna } from "yunaforseyfert";
 
-class YourHandleCommand extends HandleCommand {
-
-  resolveCommandFromContent = Yuna.resolver({
-      /**
-       * You need to pass the client in order to prepare the commands that the resolver will use.
-      */
-      client: this.client,
-      /**
-       * Event to be emitted each time the commands are prepared.
-      */
-      afterPrepare: (metadata) => {
-          this.client.logger.debug(`Ready to use ${metadata.commands.length} commands !`);
-      },
-  });
-
-}
-
-yourBotClient.setServices({
-  handleCommand: YourHandleCommand,
+const client = new Client({
+    plugins: definePlugins(
+        Yuna.plugin({
+            // ...
+            resolver: {
+              /**
+               * Event to be emitted each time the commands are prepared.
+              */
+              afterPrepare: (metadata) => {
+                  this.client.logger.debug(`Ready to use ${metadata.commands.length} commands !`);
+              },
+            }, // or simply resolver: true to enable it with default settings,
+        }),
+    ),
 });
+
 ```
 
 After this, you are ready to enjoy the following advantages!
@@ -97,9 +93,18 @@ since that subcommand does not exist, `sub1` (or another specified one, but by d
 
 It is also useful to use a subcommand without placing its name.
 
-To enable this feature globally, when using `Yuna.resolver`, add the `useFallbackSubCommand` property as `true`. Example:
+To enable this feature globally, when using `Yuna.plugin` or `Yuna.resolver`, add the `useFallbackSubCommand` property as `true`. Example:
 
 ```ts
+
+Yuna.plugin({
+    resolver: {
+      //...
+      useFallbackSubCommand: true,
+    }
+});
+
+// or if you are doing manual installation in your HandleCommand
 Yuna.resolver({
   //...
   useFallbackSubCommand: true,
